@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JSON Diff - Compare two JSON documents</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>JSON Diff</h1>
+      <div class="sub">Paste two JSON documents and see what changed</div>
+    </div>
+    <div class="toolbar">
+      <button id="swapBtn" title="Swap left and right">⇄ Swap</button>
+      <button id="sampleBtn" title="Load example data">Sample</button>
+      <button id="clearBtn">Clear</button>
+      <button id="compareBtn" class="primary">Compare</button>
+    </div>
+  </header>
+
+  <div class="inputs">
+    <div class="pane" id="paneL">
+      <div class="pane-head"><span class="dot" style="background:var(--del-fg)"></span> Left (original)</div>
+      <textarea id="left" spellcheck="false" placeholder='Paste original JSON here…  e.g. {"name":"alpha","version":1}'></textarea>
+      <div class="pane-msg" id="msgL"></div>
+    </div>
+    <div class="pane" id="paneR">
+      <div class="pane-head"><span class="dot" style="background:var(--add-fg)"></span> Right (changed)</div>
+      <textarea id="right" spellcheck="false" placeholder='Paste changed JSON here…  e.g. {"name":"beta","version":2}'></textarea>
+      <div class="pane-msg" id="msgR"></div>
+    </div>
+  </div>
+
+  <div class="result-wrap">
+    <div class="result-bar">
+      <span class="stat"><span class="chip add" id="cAdd">0</span> added</span>
+      <span class="stat"><span class="chip del" id="cDel">0</span> removed</span>
+      <span class="stat"><span class="chip chg" id="cChg">0</span> changed</span>
+      <span class="stat"><span class="chip same" id="cSame">0</span> unchanged</span>
+      <div class="filters">
+        <label><input type="checkbox" id="fSame" /> show unchanged</label>
+      </div>
+    </div>
+    <div class="diff" id="diff">
+      <div class="empty">Paste JSON in both panes and press <kbd>Compare</kbd> (or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>).</div>
+    </div>
+  </div>
+
+  <footer>Runs entirely in your browser — nothing is uploaded. Structural diff by key &amp; array index.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
